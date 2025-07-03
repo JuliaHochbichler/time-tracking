@@ -65,6 +65,34 @@ A simple and intuitive time tracking application that helps users monitor and ma
 - PostgreSQL database for reliable data persistence
 - RESTful API for data access
 
+### Technology Stack
+
+**Frontend:**
+
+- Vue.js 3 - Component-based UI framework
+- Vue Router - Client-side routing
+- Vanilla CSS or CSS modules - Simple styling approach
+- Axios - HTTP client for API calls
+
+**Backend:**
+
+- Node.js - JavaScript runtime
+- Express.js - Web framework
+- pg (node-postgres) - PostgreSQL client
+- bcrypt - Password hashing (if authentication needed)
+- cors - Cross-origin resource sharing
+
+**Database:**
+
+- PostgreSQL - Relational database
+- Simple table structure with raw SQL queries
+
+**Development Tools:**
+
+- npm - Package management
+- nodemon - Development server auto-restart
+- Vite - Fast development build tool for Vue
+
 ### Performance
 
 - Instant timer start/stop response
@@ -107,6 +135,39 @@ A simple and intuitive time tracking application that helps users monitor and ma
 - Data should be exportable
 - Fast load times (<2 seconds)
 - Minimal storage requirements
+
+## Development Phases
+
+### Phase 1: Design & Prototyping
+
+- **Figma Design System**: Create design tokens (colors, typography, spacing)
+- **Wireframes**: Low-fidelity layouts for all core screens
+- **High-Fidelity Mockups**: Detailed designs for:
+  - Dashboard/Timer screen
+  - Project management screen
+  - Time entries list/history
+  - Reports screen
+  - Settings/profile screen
+- **Interactive Prototype**: Clickable prototype for user flow validation
+- **Design Handoff**: Component specifications and assets for development
+
+### Phase 2: Database & Backend Setup
+
+- Database schema design and PostgreSQL setup
+- Basic Express.js API structure
+- Core endpoints for projects and time entries
+
+### Phase 3: Frontend Development
+
+- Vue.js project setup with component structure
+- Implement screens based on Figma designs
+- Connect frontend to backend APIs
+
+### Phase 4: Testing & Polish
+
+- User testing with prototype
+- Bug fixes and performance optimization
+- Final design refinements
 
 ## Launch Criteria
 
