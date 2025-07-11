@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="./src/style.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  <title>Time Tracker</title>
+</head>
+
+<body class="bg-[var(--blue)] h-screen overflow-hidden font-red-hat">
+
+  <div class="grid grid-cols-1 sm:grid-cols-[25%_75%] h-screen">
+
+  <div class="order-1 hidden sm:block">
+    <section class="flex flex-col justify-center items-stretch h-screen">
+      <nav>
+        <ul class="flex flex-col justify-start items-start w-full">
+          <li class="p-6 w-full hover:bg-[var(--light-blue)] transition-colors duration-200 hover:border-r-8 border-blue-300">
+            <a href="reports.html" class="flex items-center gap-2 text-white text-2xl md:text-3xl">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                class="w-[30px] h-[30px] md:w-[36px] md:h-[36px]">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9
+                      M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+            </svg>
+            Reports
+          </a>
+        </li>
+
+          <li class= "p-6 w-full hover:bg-[var(--light-blue)] transition-colors duration-200 hover:border-r-8 border-blue-300">
+            <a href="dashboard.html" class="flex items-center gap-2 text-white text-2xl md:text-3xl">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                  class="w-[30px] h-[30px] md:w-[36px] md:h-[36px]">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+              Dashboard
+            </a>
+          </li>
+
+          <li class="p-6 w-full hover:bg-[var(--light-blue)] transition-colors duration-200 hover:border-r-8 border-blue-300">
+            <a href="overview.html" class="flex items-center gap-2 text-white text-2xl md:text-3xl">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                  class="w-[30px] h-[30px] md:w-[36px] md:h-[36px]">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75
+                        m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25
+                        0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5
+                        1.5 0 0 1-1.06-.44Z" />
+              </svg>
+              Overview
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+  </div>
+
+
+  <div class="order-2 flex justify-end items-center">
+  <div class="bg-white rounded-tl-2xl rounded-bl-2xl my-8 px-6 py-8 h-[90vh] w-full relative">
+
+    <!--Benutzerprofil-->
+
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+          viewBox="0 0 24 24" stroke-width="1.5" stroke="var(--blue)"
+          class="w-[30px] h-[30px] md:w-[36px] md:h-[36px] absolute top-10 right-8">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975
+                m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275
+                M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+      </svg>
+
+      <section>
+
+        <h1 class="text-3xl sm:text-4xl md:text-5xl mt-20 ml-10">Overview</h1>
+        
+        <div class="absolute left-1/2 transform -translate-x-1/2 mt-8">
+              <input type="checkbox" id="toggle" class="toggleCheckbox" />
+            <label for="toggle" class='toggleContainer'>
+            <div>Tasks</div>   
+            <div>Projects</div>
+            </label>
+        </div>
+      </section>
+
+      <!--Neuer Eintrag-->
+        <svg xmlns="http://www.w3.org/2000/svg" fill="var(--orange)"
+          viewBox="0 0 24 24" stroke-width="1.5" stroke="white"
+          class="w-[90px] h-[90px] md:w-[108px] md:h-[108px]
+          absolute bottom-10 right-8 cursor-pointer">
+        <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        </svg>
+      </section>
+    </div>
+  </div>
+</div>
+
+    <nav class="fixed bottom-0 left-0 w-full bg-blue-700 text-white flex justify-around py-4 sm:hidden">
+        <ul class="flex justify-around w-full">
+          <li>
+            <a href="reports.html">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                  class="w-[30px] h-[30px]">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9
+                        M6 20.25h12A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25Z" />
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a href="dashboard.html">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                  class="w-[30px] h-[30px]">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a href="overview.html">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                  class="w-[30px] h-[30px]">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75
+                        m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25
+                        0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5
+                        1.5 0 0 1-1.06-.44Z" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+</nav>
+</body>
+</html>
