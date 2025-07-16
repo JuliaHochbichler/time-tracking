@@ -1,6 +1,6 @@
 <script setup>
     import Grid from '../Grid.vue';
-    import { gymHealthFacts } from '../../utils';
+    import { gymHealthFacts } from '../../../utils';
 
     const props = defineProps({
         handleSelectWorkout: Function,

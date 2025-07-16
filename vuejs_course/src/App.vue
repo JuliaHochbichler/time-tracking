@@ -1,7 +1,7 @@
 <script setup>
 import Welcome from './components/pages/Welcome.vue';
 import Layout from './components/Layouts/Layout.vue';
-import Dashboard from './components/pages/Dashboard.vue';
+import Dashboard from './components/pages/Dashboard/Dashboard.vue';
 import Workout from './components/pages/Workout.vue';
 
 import { ref, computed, onMounted } from 'vue';

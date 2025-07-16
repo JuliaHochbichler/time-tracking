@@ -1,1 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700&display=swap');
 @import "tailwindcss";
+
+
+:root {
+  --blue: #0B4CF0;
+  --orange: #FF6A00;
+  --light-blue: #3B68DC;
+}
+
+.primary-button {
+  width: 100px;
+  height: 100px;
+  background-color: var(--orange); /* oder jede andere Farbe */
+  color: white;
+  font-size: 24px;
+  border: none;
+  border-radius: 50%; /* perfekt rund */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+
+body {
+  font-family: 'Red Hat Display', sans-serif;
+  color: var(--blue)
+}
+
+.primary-button:hover {
+  background-color: #e35a00; /* dunkleres Orange */
+  box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.35);
+  transform: scale(1.05);
+}
+
+.toggleContainer {
+   position: relative;
+   display: grid;
+   grid-template-columns: repeat(2, 1fr);
+   width: fit-content;
+   border: 3px solid var(--light-blue);
+   border-radius: 20px;
+   background: var(--light-blue);
+   font-weight: bold;
+   color: var(--light-blue);
+   cursor: pointer;
+ }
+ .toggleContainer::before {
+   content: '';
+   position: absolute;
+   width: 50%;
+   height: 100%;
+   left: 0%;
+   border-radius:20px;
+   background: white;
+   transition: all 0.3s;
+ }
+ .toggleCheckbox:checked + .toggleContainer::before {
+    left: 50%;
+ }
+ .toggleContainer div {
+   padding: 6px;
+   text-align: center;
+   z-index: 1;
+ }
+ .toggleCheckbox {
+   display: none;
+ }
+ .toggleCheckbox:checked + .toggleContainer div:first-child{
+   color: white;
+   transition: color 0.3s;
+ }
+ .toggleCheckbox:checked + .toggleContainer div:last-child{
+   color: var(--blue);
+   transition: color 0.3s;
+ }
+ .toggleCheckbox + .toggleContainer div:first-child{
+   color: var(--blue);
+   transition: color 0.3s;
+ }
+ .toggleCheckbox + .toggleContainer div:last-child{
+   color: white;
+   transition: color 0.3s;
+ }
+
