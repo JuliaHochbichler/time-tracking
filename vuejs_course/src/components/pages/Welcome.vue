@@ -1,4 +1,8 @@
 <script setup>
+defineProps({
+  handleChangeDisplay: Function
+});
+
 </script>
 
 <template>
@@ -20,7 +24,7 @@
             <h3>🔥 Your Challenge</h3>
             <p>Complete all the workouts and track your progress along the way!</p>
             <p>Do you accept?</p>
-            <button>Begin!</button>
+            <button @click="() => handleChangeDisplay(2)">Begin!</button>
         </div>
     </section>
         

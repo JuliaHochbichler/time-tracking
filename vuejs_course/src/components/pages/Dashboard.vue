@@ -1,8 +1,14 @@
 <script setup>
     import Grid from '../Grid.vue';
     import { gymHealthFacts } from '../../utils';
+
+    const props = defineProps({
+        handleSelectWorkout: Function,
+        firstIncompleteWorkoutIndex: Number
+    });
     const randomNumber = Math.floor(Math.random() * gymHealthFacts.length);
     const dailyFact = gymHealthFacts[randomNumber];
+
 
 </script>
 
@@ -13,9 +19,9 @@
         <div>
             <p class="tip"><strong>Daily Tip</strong><br> {{ dailyFact }}</p>
         </div>
-        <button>Start Workout</button>
+        <button @click="() => handleSelectWorkout(firstIncompleteWorkoutIndex < 0? 0 : firstIncompleteWorkoutIndex)">Start Workout</button>
         </div>
-        <Grid />
+        <Grid v-bind="props"/>
     </section>
 </template>
 
