@@ -20,7 +20,7 @@
                 <h1 class="text-3xl sm:text-4xl md:text-5xl mt-20 ml-10">Willkommen zurück, Julia!</h1>
                 <div
                     class="flex flex-col items-center mt-8 gap-4 mt-15 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                    <h2>Was möchtest du heute machen?</h2>
+                    <h2 class="pb-3">Was möchtest du heute machen?</h2>
                     <p class="text-3xl sm:text-4xl md:text-5xl">01h30min</p>
                     <p>Verbrachte Zeit heute</p>
                     <button class="primary-button w-[120px] h-[120px] md:w-[144px] md:h-[144px]
