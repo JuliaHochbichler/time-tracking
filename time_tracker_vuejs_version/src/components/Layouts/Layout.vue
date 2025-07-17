@@ -9,7 +9,7 @@ import Sidebar from './Sidebar.vue';
       <Sidebar />
     </div>
     <!-- Hauptinhalt-->
-    <div class="overflow-y-auto order-2 sm:order-2">
+   <div class="overflow-y-auto order-2 sm:order-2 mb-17 sm:mb-0">
       <slot />
     </div>
   </div>
