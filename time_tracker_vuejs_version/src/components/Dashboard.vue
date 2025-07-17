@@ -4,8 +4,8 @@
 
 <template>
 
-    <div class="order-2 flex justify-end items-center">
-        <div class="bg-white rounded-tl-2xl rounded-bl-2xl my-8 px-6 py-8 h-[90vh] w-full relative">
+  
+        <div class="bg-white sm:rounded-tl-2xl sm:rounded-bl-2xl sm:my-8 px-6 py-8 h-full w-full relative">
 
             <!--Benutzerprofil-->
 
@@ -35,7 +35,7 @@
                 </svg>
             </section>
         </div>
-    </div>
+
  
 
 </template>
