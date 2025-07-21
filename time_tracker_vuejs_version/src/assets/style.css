@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;700&display=swap');
 @import "tailwindcss";
+@import "tailwindcss-primeui";
 
 
 :root {
@@ -24,6 +25,31 @@
   transition: all 0.2s ease;
 }
 
+.decline-button{
+    padding: 12px 32px;
+  background-color: white;
+  color: var(--orange);
+  border: 3px solid var(--orange);
+  border-radius: 9999px; 
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+}
+
+.confirm-button{
+padding: 12px 32px;
+  background-color: var(--orange);
+  border: 3px solid var(--orange);
+  border-radius: 9999px; 
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.2s ease;
+  color:white;
+}
 
 body {
   font-family: 'Red Hat Display', sans-serif;
