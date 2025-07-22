@@ -1,8 +1,7 @@
 <script setup>
 import TaskView from '@/components/TaskView.vue';
 import ProjectView from '@/components/ProjectView.vue';
-import ModalNewTask from '@/components/ModalNewTask.vue';
-import ModalNewProject from '@/components/ModalNewProject.vue';
+
 import { ref } from 'vue';
 const showProjects = ref(false);
 
