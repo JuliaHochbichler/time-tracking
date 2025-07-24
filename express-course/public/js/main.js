@@ -1,5 +1,6 @@
 const output = document.querySelector('#output')
 const button = document.querySelector('#get-posts-btn')
+const form = document.querySelector('#add-post-form')
 
 //Get and Show Posts
 async function showPosts() {
@@ -20,4 +21,37 @@ async function showPosts() {
     }
 }
 
+
+
+//Submit new Post
+async function addPost(e) {
+    e.preventDefault();
+    const formData = new FormData(this)
+    const title = formData.get('title')
+
+    try {
+        const res = await fetch('http://localhost:8080/api/posts', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ title })
+        }
+
+        )
+        if (!res.ok) {
+            throw new Error('Failed to add Post')
+        }
+        const newPost = await res.json()
+
+        const postEl = document.createElement('div');
+        postEl.textContent = newPost.title;
+        output.appendChild(postEl)
+        await showPosts();
+    } catch (error) {
+        console.error('Error adding post', error)
+    }
+}
+
 button.addEventListener('click', showPosts)
+form.addEventListener('submit', addPost)
