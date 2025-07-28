@@ -11,8 +11,9 @@ app.use(express.urlencoded({ extended: false }));
 
 app.use('/overview', overview);
 
-app.use(errorHandler);
 app.use(notFound);
+app.use(errorHandler);
+
 
 
 app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
