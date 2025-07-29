@@ -1,0 +1,7 @@
+import axios from 'axios';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8080/overview';
+
+export const getAllProjects = () => axios.get(`${API_BASE}/projects`);
+
+export const addProject = (projectData) => axios.post(`${API_BASE}/projects`, projectData);
+
