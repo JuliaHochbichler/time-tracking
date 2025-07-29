@@ -20,8 +20,6 @@ const submitProject = () => {
         start_time: startDate.value?.toISOString(),
         end_time: endDate.value?.toISOString()
     }
-    console.log('📦 Sende Projektdaten:', projectData);
-
 
     addProject(projectData)
         .then(() => {

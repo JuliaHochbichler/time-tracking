@@ -3,7 +3,8 @@ import ModalNewTask from './ModalNewTask.vue';
 import ModalEditTask from './ModalEditTask.vue';
 const colors = ['#FF00A8', '#FF6A00', '#0B4CF0'];
 import { ref, onMounted } from 'vue';
-import { getAllTasks } from '../services/taskService.js'
+import { getAllTasks, deleteTask } from '../services/taskService.js'
+
 
 const tasks = ref();
 
@@ -38,6 +39,15 @@ const closeModal = () => {
     modalType.value = '';
 };
 
+const removeTask = (id) => {
+    deleteTask(id)
+    .then( () => {
+        loadTasks()
+    })
+    .catch (error => {
+        console.log('Der Task konnte nicht gelöscht werden', error)
+    })
+}
 
 </script>
 
@@ -53,6 +63,8 @@ const closeModal = () => {
                 <h2 class="text-xl font-semibold">{{ task.name }}</h2>
                 <p class="mt-2">{{ task.description }}</p>
                 <i class="fa-solid fa-pen absolute right-1 top-1 m-3" @click="openModal('edit', task)"></i>
+                <i class="fa-solid fa-trash-can absolute right-1 bottom-1 m-3 "@click="removeTask(task.id)"></i>
+                
             </div>
         </div>
 

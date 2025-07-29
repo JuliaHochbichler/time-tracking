@@ -8,3 +8,7 @@ export const addProject = (projectData) => axios.post(`${API_BASE}/projects`, pr
 export const updateProject = (projectId, projectData) => {
     return axios.patch(`${API_BASE}/projects/${projectId}`, projectData)
 }
+
+export const deleteProject = (projectId) =>{
+    return axios.delete(`${API_BASE}/projects/${projectId}`)
+}
