@@ -1,9 +1,34 @@
 <script setup>
 
 import DatePicker from '@/volt/DatePicker.vue';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
-const dates = ref(null);
+
+const name = ref('');
+const description = ref('');
+const startDate = ref(null);
+const endDate = ref(null);
+
+const props = defineProps({
+  task: {
+    type: Object,
+    required: true
+  }
+});
+
+
+watch(
+  () => props.task,
+  (task) => {
+    if (task) {
+      name.value = task.name;
+      description.value = task.description;
+      startDate.value = new Date(task.start_time);
+      endDate.value = new Date(task.end_time);
+    }
+  },
+  { immediate: true }
+);
 
 </script>
 
@@ -15,7 +40,7 @@ const dates = ref(null);
             <div class="w-full max-w-sm">
                 <label for="email" class="block text-sm font-medium text-white mb-1">Name</label>
                 <div class="relative">
-                    <input type="name" id="name"
+                    <input type="name" id="name" v-model="name"
                         class="w-full rounded-md py-2 bg-white pl-3 pr-10 focus:outline-none focus:ring-2 focus:ring-[var(--orange)]"
                         placeholder="Projectname" />
                     <i
@@ -24,7 +49,7 @@ const dates = ref(null);
 
                 <label for="description" class="block text-sm font-medium text-white mb-1 mt-4">Description</label>
                 <div class="relative">
-                    <input type="description" id="description"
+                    <input type="description" id="description"  v-model="description"
                         class="w-full rounded-md py-2 bg-white pl-3 pr-10 focus:outline-none focus:ring-2 focus:ring-[var(--orange)]"
                         placeholder="Description" />
                     <i

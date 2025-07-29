@@ -7,6 +7,8 @@ import { getAllTasks } from '../services/taskService.js'
 
 const tasks = ref();
 
+const selectedTask = ref(null);
+
 const loadTasks = () => {
     getAllTasks()
         .then(response => {
@@ -25,8 +27,9 @@ const showModal = ref(false);
 
 const modalType = ref('')
 
-const openModal = (type) => {
+const openModal = (type, task = null) => {
     modalType.value = type;
+    selectedTask.value = task;
     showModal.value = true;
 };
 
@@ -49,7 +52,7 @@ const closeModal = () => {
                 :style="{ backgroundColor: colors[index % colors.length] }">
                 <h2 class="text-xl font-semibold">{{ task.name }}</h2>
                 <p class="mt-2">{{ task.description }}</p>
-                <i class="fa-solid fa-pen absolute right-1 top-1 m-3" @click="openModal('edit')"></i>
+                <i class="fa-solid fa-pen absolute right-1 top-1 m-3" @click="openModal('edit', task)"></i>
             </div>
         </div>
 
@@ -60,8 +63,15 @@ const closeModal = () => {
                 d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
         </svg>
         <Teleport to="#modal">
-            <ModalNewTask v-if="showModal && modalType === 'new'" @close="closeModal" @added="loadTasks" />
-            <ModalEditTask v-if="showModal && modalType === 'edit'" @close="closeModal" />
+            <ModalNewTask v-if="showModal && modalType === 'new'" 
+            @close="closeModal" 
+            @added="loadTasks" 
+            />
+            <ModalEditTask v-if="showModal && modalType === 'edit' && selectedTask"
+            @close="closeModal" 
+            :task="selectedTask"
+
+            />
         </Teleport>
     </div>
 </template>
