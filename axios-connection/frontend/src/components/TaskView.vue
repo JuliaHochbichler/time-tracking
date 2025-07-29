@@ -70,6 +70,7 @@ const closeModal = () => {
             <ModalEditTask v-if="showModal && modalType === 'edit' && selectedTask"
             @close="closeModal" 
             :task="selectedTask"
+            @updated="loadTasks"
 
             />
         </Teleport>

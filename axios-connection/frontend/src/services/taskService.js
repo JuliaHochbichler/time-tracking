@@ -10,3 +10,6 @@ export const addTask = (taskData) =>{
     return axios.post(`${API_BASE}/tasks`, taskData)
 }
 
+export const updateTask = (taskId, taskData) => {
+    return axios.patch(`${API_BASE}/tasks/${taskId}`, taskData ) 
+}

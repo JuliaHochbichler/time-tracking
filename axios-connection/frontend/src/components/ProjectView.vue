@@ -5,23 +5,28 @@ const colors = ['#FF00A8', '#FF6A00', '#0B4CF0']
 import { ref, onMounted } from 'vue';
 import {getAllProjects} from '@/services/projectService';
 
+const selectedProject = ref(null);
 const modalType = ref(''); 
 const projects = ref([]);
 
-onMounted(() => {
+const loadProjects = () => {
     getAllProjects()
     .then(response => {
         projects.value = response.data;
     })
     .catch(error => {
-        console.log('Fehler beim Laden der Tasks', error)
+        console.log('Fehler beim Laden der Projekte', error)
     })
+}
+onMounted(() => {
+    loadProjects()
 })
 
 const showModal = ref(false);
 
-const openModal = (type) => {
+const openModal = (type, project = null) => {
   modalType.value = type; 
+  selectedProject.value = project
   showModal.value = true;
 };
 
@@ -44,7 +49,7 @@ const closeModal = () => {
                 :style="{ backgroundColor: colors[index % colors.length] }">
                 <h2 class="text-xl font-semibold">{{ project.name }}</h2>
                 <p class="mt-2">{{ project.description }}</p>
-                <i class="fa-solid fa-pen absolute right-1 top-1 m-3" @click="openModal('edit')"></i>
+                <i class="fa-solid fa-pen absolute right-1 top-1 m-3" @click="openModal('edit', project)"></i>
             </div>
         </div>
 
@@ -55,7 +60,11 @@ const closeModal = () => {
                 d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
         </svg>
         <Teleport to="#modal">
-            <ModalEditProject v-if="showModal && modalType=== 'edit'" @close="closeModal"></ModalEditProject>
+            <ModalEditProject v-if="showModal && modalType=== 'edit' && selectedProject" 
+            @close="closeModal"
+            :project="selectedProject"
+            @updated="loadProjects"
+             ></ModalEditProject>
             <ModalNewProject v-if="showModal && modalType==='new'" @close="closeModal"></ModalNewProject>
         </Teleport>
     </div>

@@ -5,3 +5,6 @@ export const getAllProjects = () => axios.get(`${API_BASE}/projects`);
 
 export const addProject = (projectData) => axios.post(`${API_BASE}/projects`, projectData);
 
+export const updateProject = (projectId, projectData) => {
+    return axios.patch(`${API_BASE}/projects/${projectId}`, projectData)
+}

@@ -1,33 +1,51 @@
 <script setup>
-
+import {updateTask} from '../services/taskService'
 import DatePicker from '@/volt/DatePicker.vue';
 import { ref, watch } from 'vue';
 
-
+const emit = defineEmits(['close', 'updated'])
 const name = ref('');
 const description = ref('');
 const startDate = ref(null);
 const endDate = ref(null);
 
 const props = defineProps({
-  task: {
-    type: Object,
-    required: true
-  }
+    task: {
+        type: Object,
+        required: true
+    }
 });
 
+const submitEdit = () => {
+    const updatedData = {
+    name: name.value,
+    description: description.value,
+    start_time: startDate.value.toISOString(),
+    end_time: endDate.value.toISOString()
+  };
+
+  updateTask(props.task.id, updatedData)
+  .then (()=> {
+    emit('updated');
+    emit('close')
+  })
+  .catch (error =>{
+    console.error('Beim Aktualisieren des Tasks ist ein Fehler aufgetreten', error)
+  })
+  
+}
 
 watch(
-  () => props.task,
-  (task) => {
-    if (task) {
-      name.value = task.name;
-      description.value = task.description;
-      startDate.value = new Date(task.start_time);
-      endDate.value = new Date(task.end_time);
-    }
-  },
-  { immediate: true }
+    () => props.task,
+    (task) => {
+        if (task) {
+            name.value = task.name;
+            description.value = task.description;
+            startDate.value = new Date(task.start_time);
+            endDate.value = new Date(task.end_time);
+        }
+    },
+    { immediate: true }
 );
 
 </script>
@@ -49,7 +67,7 @@ watch(
 
                 <label for="description" class="block text-sm font-medium text-white mb-1 mt-4">Description</label>
                 <div class="relative">
-                    <input type="description" id="description"  v-model="description"
+                    <input type="description" id="description" v-model="description"
                         class="w-full rounded-md py-2 bg-white pl-3 pr-10 focus:outline-none focus:ring-2 focus:ring-[var(--orange)]"
                         placeholder="Description" />
                     <i
@@ -76,7 +94,7 @@ watch(
         </div>
         <div class="flex justify-center space-x-4 mt-4">
             <button @click="$emit('close')" class="decline-button">NO</button>
-            <button @click="$emit('close')" class="confirm-button">YES</button>
+            <button @click="submitEdit" class="confirm-button">YES</button>
 
         </div>
     </div>

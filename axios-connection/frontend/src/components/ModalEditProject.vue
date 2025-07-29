@@ -1,10 +1,53 @@
 <script setup>
-
+import { updateProject } from '@/services/projectService';
 import DatePicker from '@/volt/DatePicker.vue';
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 
-const dates = ref(null);
+const emit = defineEmits(['close', 'updated'])
 
+const props = defineProps({
+    project: {
+        type: Object,
+        required: true
+    }
+});
+
+const name = ref('');
+const description = ref('');
+const startDate = ref(null);
+const endDate = ref(null);
+
+watch(
+    () => props.project,
+    (project) => {
+        if (project) {
+            name.value = project.name;
+            description.value = project.description;
+            startDate.value = new Date(project.start_time);
+            endDate.value = new Date(project.end_time);
+        }
+    },
+    { immediate: true }
+);
+
+const submitEdit = () => {
+    const updatedData = {
+        name: name.value,
+        description: description.value,
+        start_time: startDate.value.toISOString(),
+        end_time: endDate.value.toISOString()
+    }
+
+    updateProject(props.project.id, updatedData)
+        .then(() => {
+            emit('updated')
+            emit('close')
+        })
+        .catch(error => {
+            console.error('Beim Aktualisieren des Projektes ist ein Fehler aufgetreten', error)
+        })
+
+}
 </script>
 
 <template>
@@ -17,7 +60,7 @@ const dates = ref(null);
                 <div class="relative">
                     <input type="name" id="name"
                         class="w-full rounded-md py-2 bg-white pl-3 pr-10 focus:outline-none focus:ring-2 focus:ring-[var(--orange)]"
-                        placeholder="Projectname" />
+                        placeholder="Projectname" v-model="name" />
                     <i
                         class="fa-solid fa-pencil absolute right-3 top-5.5 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none"></i>
                 </div>
@@ -26,7 +69,7 @@ const dates = ref(null);
                 <div class="relative">
                     <input type="description" id="description"
                         class="w-full rounded-md py-2 bg-white pl-3 pr-10 focus:outline-none focus:ring-2 focus:ring-[var(--orange)]"
-                        placeholder="Description" />
+                        placeholder="Description" v-model="description" />
                     <i
                         class="fa-solid fa-pencil absolute right-3 top-5.5 transform -translate-y-1/2 h-5 w-5 text-gray-400 pointer-events-none"></i>
                 </div>
@@ -51,7 +94,7 @@ const dates = ref(null);
         </div>
         <div class="flex justify-center space-x-4 mt-4">
             <button @click="$emit('close')" class="decline-button">NO</button>
-            <button @click="$emit('close')" class="confirm-button">YES</button>
+            <button @click="submitEdit" class="confirm-button">YES</button>
 
         </div>
     </div>
