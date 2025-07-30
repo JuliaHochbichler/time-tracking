@@ -23,8 +23,8 @@ const submitProject = () => {
 
     addProject(projectData)
         .then(() => {
-            emit('added'),
-                emit('close')
+            emit('added');
+            emit('close');
         })
         .catch(error => {
             console.log('Fehler beim Speichern', error)

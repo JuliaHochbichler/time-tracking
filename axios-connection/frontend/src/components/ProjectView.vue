@@ -29,6 +29,7 @@ const loadProjects = () => {
             console.log('Fehler beim Laden der Projekte', error)
         })
 }
+
 onMounted(() => {
     loadProjects()
 })
@@ -74,7 +75,9 @@ const closeModal = () => {
         <Teleport to="#modal">
             <ModalEditProject v-if="showModal && modalType === 'edit' && selectedProject" @close="closeModal"
                 :project="selectedProject" @updated="loadProjects"></ModalEditProject>
-            <ModalNewProject v-if="showModal && modalType === 'new'" @close="closeModal"></ModalNewProject>
+            <ModalNewProject v-if="showModal && modalType === 'new'" 
+            @close="closeModal"
+            @added="loadProjects"></ModalNewProject>
         </Teleport>
     </div>
 </template>
