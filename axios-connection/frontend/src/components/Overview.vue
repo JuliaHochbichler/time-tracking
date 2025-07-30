@@ -24,7 +24,7 @@ const closeConfirm = () => {
 <template>
   <div class="flex items-center flex-col bg-white sm:rounded-tl-2xl sm:rounded-bl-2xl sm:my-8 px-6 py-8 h-full w-full relative">
 
-    <h1 class="text-3xl sm:text-4xl md:text-5xl mt-20 ml-10">Overview</h1>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl mt-20">Overview</h1>
     <div class="mt-8 mb-8">
       <input type="checkbox" id="toggle" class="toggleCheckbox" v-model="showProjects" />
       <label for="toggle" class='toggleContainer'>

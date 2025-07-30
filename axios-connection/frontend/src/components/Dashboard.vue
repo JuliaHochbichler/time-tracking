@@ -48,7 +48,7 @@ const closeConfirm = () => {
             </svg>
         </section>
 
-        <div class="flex justify-center items-center min-h-screen">
+        <div class="flex justify-center items-center">
             <Teleport to="#modal">
             <ModalConfirm v-if="show" @close="closeConfirm"></ModalConfirm></Teleport>
         </div>
