@@ -1,7 +1,7 @@
 <script setup>
 import ModalConfirm from './ModalNewTask.vue';
-
-import { ref } from "vue";
+import { getSpentTime } from '@/services/reportingService';
+import { ref, onMounted } from "vue";
 
 const show = ref(false);
 
@@ -12,6 +12,22 @@ const openConfirm = () => {
 const closeConfirm = () => {
     show.value = false;
 }
+
+const timeSpentToday = ref();
+
+const loadSpentTime = async () => {
+  const response = await getSpentTime();
+  timeSpentToday.value = response.data.hours;
+};
+
+let interval;
+onMounted(() => {
+  loadSpentTime();
+  interval = setInterval(() => {
+    loadSpentTime();
+  }, 60000); 
+});
+
 
 </script>
 
@@ -33,9 +49,9 @@ const closeConfirm = () => {
             <h1 class="text-3xl sm:text-4xl md:text-5xl mt-20 ml-10">Willkommen zurück, Julia!</h1>
             <div
                 class="flex flex-col items-center mt-8 gap-4 mt-15 absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                <h2 class="pb-3">Was möchtest du heute machen?</h2>
-                <p class="text-3xl sm:text-4xl md:text-5xl">01h30min</p>
-                <p>Verbrachte Zeit heute</p>
+                <h2 class="pb-3">Du hast bereits heute</h2>
+                <p class="text-3xl sm:text-4xl md:text-5xl">{{ timeSpentToday }} Stunden</p>
+                <p>mit diversen Aufgaben verbracht</p>
                 
             </div>
             <!--Neuer Eintrag-->

@@ -1,6 +1,7 @@
 import express from 'express';
 import {getAllTasks, getOneTask, updateTask, newTask, deleteTask, completeTask} from '../controllers/taskControllers.js'
 import { addProject, deleteProject, getAllProjects, getOneProject, updateProject, completeProject} from '../controllers/projectControllers.js';
+import {getSpentTime} from '../controllers/reportingControllers.js'
 
 const router = express.Router();
 
@@ -32,5 +33,9 @@ router.post('/projects', addProject);
 router.delete('/projects/:id', deleteProject);
 // Ein Projekt abschließen
 router.patch('/projects/:id', completeProject)
+
+
+// Tageszeit bekommen
+router.post('/', getSpentTime)
 
 export default router;
