@@ -17,3 +17,7 @@ export const updateTask = (taskId, taskData) => {
 export const deleteTask = (taskId) => {
     return axios.delete(`${API_BASE}/tasks/${taskId}`)
 }
+
+export const completeTask = (taskId, completed) => {
+    return axios.patch(`${API_BASE}/tasks/${taskId}`, {completed})
+}

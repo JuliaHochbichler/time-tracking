@@ -61,11 +61,11 @@ export const updateTask = async (req, res, next) => {
             SET name = COALESCE($1, name),
                 start_time = COALESCE($2, start_time),
                 end_time = COALESCE($3, end_time),
-                project_id = COALESCE($4, project_id)
+                project_id = COALESCE($4, project_id),
                 completed = COALESCE($5, completed)
             WHERE id = $6
             RETURNING *`,
-            [name, start_time, end_time, project_id,completed, id ]
+            [name, start_time, end_time, project_id, completed, id]
         );
 
         res.status(200).json(result.rows[0]);
@@ -123,3 +123,28 @@ export const deleteTask = async (req, res, next) => {
         next(error);
     }
 };
+
+// Einen Task als completed makieren
+export const completeTask = async (req, res, next) => {
+    const id = parseInt(req.params.id);
+    const {completed} = req.body;
+;
+
+    try {
+        const check = await pool.query('SELECT completed FROM tasks WHERE id = $1', [id]);
+        if (!check.rows.length) {
+            const error = new Error(`Kein Task mit der ID ${id} gefunden`);
+            error.status = 404;
+            return next(error);
+        }
+        const result = await pool.query(
+            'UPDATE tasks SET completed = $1 WHERE id = $2 RETURNING *',
+            [completed, id])
+        res.status(200).json(result.rows[0]);
+    }
+    catch (error) {
+        error.status = error.status || 500;
+        error.message = 'Fehler beim Abschließen des Tasks: ' + error.message;
+        next(error);
+    }
+}
