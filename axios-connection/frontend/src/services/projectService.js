@@ -12,3 +12,7 @@ export const updateProject = (projectId, projectData) => {
 export const deleteProject = (projectId) =>{
     return axios.delete(`${API_BASE}/projects/${projectId}`)
 }
+
+export const completeProject = (projectId, completed) =>{
+    return axios.patch(`${API_BASE}/projects/${projectId}`, {completed})
+}

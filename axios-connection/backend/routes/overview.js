@@ -1,6 +1,6 @@
 import express from 'express';
 import {getAllTasks, getOneTask, updateTask, newTask, deleteTask, completeTask} from '../controllers/taskControllers.js'
-import { addProject, deleteProject, getAllProjects, getOneProject, updateProject } from '../controllers/projectControllers.js';
+import { addProject, deleteProject, getAllProjects, getOneProject, updateProject, completeProject} from '../controllers/projectControllers.js';
 
 const router = express.Router();
 
@@ -30,5 +30,7 @@ router.patch('/projects/:id', updateProject);
 router.post('/projects', addProject);
 // Ein Projekt löschen
 router.delete('/projects/:id', deleteProject);
+// Ein Projekt abschließen
+router.patch('/projects/:id', completeProject)
 
 export default router;
