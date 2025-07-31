@@ -46,7 +46,7 @@ export const getOneTask = async (req, res, next) => {
 // Einen Task aktualisieren
 export const updateTask = async (req, res, next) => {
     const id = parseInt(req.params.id);
-    const { name, start_time, end_time, project_id } = req.body;
+    const { name, start_time, end_time, project_id, completed } = req.body;
 
     try {
         const check = await pool.query('SELECT * FROM tasks WHERE id = $1', [id]);
@@ -62,9 +62,10 @@ export const updateTask = async (req, res, next) => {
                 start_time = COALESCE($2, start_time),
                 end_time = COALESCE($3, end_time),
                 project_id = COALESCE($4, project_id)
-            WHERE id = $5
+                completed = COALESCE($5, completed)
+            WHERE id = $6
             RETURNING *`,
-            [name, start_time, end_time, project_id, id]
+            [name, start_time, end_time, project_id,completed, id ]
         );
 
         res.status(200).json(result.rows[0]);
@@ -79,12 +80,12 @@ export const updateTask = async (req, res, next) => {
 
 // Einen Task hinzufügen
 export const newTask = async (req, res, next) => {
-    const { name, description, start_time, end_time, project_id } = req.body;
+    const { name, description, start_time, end_time, project_id, completed } = req.body;
 
     try {
         const result = await pool.query(
-            'INSERT INTO tasks (name, description, start_time, end_time, project_id) VALUES ($1, $2, $3, $4, $5) RETURNING *',
-            [name, description, start_time, end_time, project_id]
+            'INSERT INTO tasks (name, description, start_time, end_time, project_id, completed) VALUES ($1, $2, $3, $4, $5, $6) RETURNING *',
+            [name, description, start_time, end_time, project_id, completed]
         );
 
         res.status(201).json(result.rows[0]);
