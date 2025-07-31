@@ -36,13 +36,12 @@ const closeConfirm = () => {
                 <h2 class="pb-3">Was möchtest du heute machen?</h2>
                 <p class="text-3xl sm:text-4xl md:text-5xl">01h30min</p>
                 <p>Verbrachte Zeit heute</p>
-                <button class="primary-button w-[120px] h-[120px] md:w-[144px] md:h-[144px]
-                    ">Start</button>
+                
             </div>
             <!--Neuer Eintrag-->
             <svg @click="openConfirm" xmlns="http://www.w3.org/2000/svg" fill="var(--orange)" viewBox="0 0 24 24" stroke-width="1.5"
                 stroke="white" class="w-[90px] h-[90px] md:w-[108px] md:h-[108px]
-          absolute bottom-10 right-8 cursor-pointer">
+          absolute bottom-1 right-1 cursor-pointer">
                 <path stroke-linecap="round" stroke-linejoin="round"
                     d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
             </svg>

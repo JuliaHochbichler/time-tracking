@@ -98,7 +98,7 @@ const archiveTask = (task) => {
 
         <svg @click="openModal('new')" xmlns="http://www.w3.org/2000/svg" fill="var(--orange)" viewBox="0 0 24 24"
             stroke-width="1.5" stroke="white" class="w-[90px] h-[90px] md:w-[108px] md:h-[108px]
-          absolute right-8 cursor-pointer">
+          absolute right-1 bottom-1 cursor-pointer">
             <path stroke-linecap="round" stroke-linejoin="round"
                 d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
         </svg>
