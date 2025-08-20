@@ -22,7 +22,7 @@ VALUES ('Projekt 2', 'Time-Tracker Datenbank', '2025-07-01 08:00', '2025-08-01 1
 
 
 INSERT INTO projects (name, description, start_time, end_time, completed)
-VALUES ('Projekt 3', 'Time-Tracker ', '2025-07-01 08:00', '2025-08-01 17:00', false);
+VALUES ('Projekt 1', 'Time-Tracker ', '2025-07-01 08:00', '2025-08-01 17:00', false);
 
 
 INSERT INTO tasks (name, description, start_time, end_time, completed)

@@ -17,7 +17,7 @@ router.post('/tasks', newTask);
 // Einen Task löschen
 router.delete('/tasks/:id', deleteTask);
 // Einen Task abschließen
-router.patch('tasks/:id', completeTask)
+router.patch('/tasks/:id', completeTask)
 
 
 // Projektroutes

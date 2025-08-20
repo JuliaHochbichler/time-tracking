@@ -1,12 +1,50 @@
 <script setup>
 import DatePicker from '@/volt/DatePicker.vue';
+import Chart from 'chart.js/auto';
+import { getProjectNames } from '@/services/reportingService';
+import { onMounted, ref } from 'vue';
+
+const chartRef = ref(null);
+
+const namesOfAllProjects = ref();
+
+const loadAllProjects = async () => {
+  try{
+    const response = await getProjectNames();
+    namesOfAllProjects.value = response.data.names;
+  }
+  catch (error) {
+    console.error('Error loading projects:', error);
+  }
+}
+onMounted(() => {
+  loadAllProjects();
+  new Chart(chartRef.value, {
+    type: 'bar',
+    data: {
+      labels: ['Project A', 'Project B', 'Project C'],
+      datasets: [{
+        label: 'Arbeitstunden',
+        data: [12, 19, 3]
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+});
 </script>
 
 
 <template>
   <div class="flex flex-col h-full w-full px-6 py-8 sm:my-8 bg-white">
 
-    <h1 class="text-3xl sm:text-4xl md:text-5xl mt-20 text-center">Reports</h1>
+    <h1 class="text-3xl sm:text-4xl md:text-5xl mt-20 text-center">{{ namesOfAllProjects }}</h1>
 
     <div class="overflow-auto mt-6 rounded-md w-full">
 
@@ -24,7 +62,10 @@ import DatePicker from '@/volt/DatePicker.vue';
                 <div>Week</div>
               </label>
             </div>
-            <img src="/img/graph.jpg" class="max-w-full max-h-100 h-auto w-auto" alt="Graph" />
+            <div class="w-full flex justify-center my-8">
+              <canvas ref="chartRef" class="w-full max-w-[800px] h-[400px] bg-white rounded shadow-md"></canvas>
+            </div>
+
           </div>
 
           <!-- Project Buttons -->
@@ -40,6 +81,7 @@ import DatePicker from '@/volt/DatePicker.vue';
         </div>
       </div>
 
+
       <!-- Monthly Report -->
       <h2 class="text-3xl sm:text-4xl md:text-5xl mb-6 mt-8 text-center">Monthly Report</h2>
 
@@ -50,21 +92,20 @@ import DatePicker from '@/volt/DatePicker.vue';
           <div class="flex flex-col sm:flex-row gap-6 items-center w-full justify-center">
             <div class="flex items-center gap-2 w-full max-w-xs">
               <p class="text-white w-16">Start</p>
-              <DatePicker id="start-picker-24h" v-model="startDate" class="w-full sm:w-64"
-                showTime hourFormat="24" placeholder="Select Date" />
+              <DatePicker id="start-picker-24h" v-model="startDate" class="w-full sm:w-64" showTime hourFormat="24"
+                placeholder="Select Date" />
             </div>
 
             <div class="flex items-center gap-2 w-full max-w-xs">
               <p class="text-white w-16">End</p>
-              <DatePicker id="end-picker-24h" v-model="endDate" class="w-full sm:w-64"
-                showTime hourFormat="24" placeholder="Select Date" />
+              <DatePicker id="end-picker-24h" v-model="endDate" class="w-full sm:w-64" showTime hourFormat="24"
+                placeholder="Select Date" />
             </div>
           </div>
 
           <!-- Export Button -->
           <div>
-            <button
-              class="confirm-button bg-white text-black px-6 py-2 rounded hover:bg-gray-200 transition">
+            <button class="confirm-button bg-white text-black px-6 py-2 rounded hover:bg-gray-200 transition">
               Export to CSV
             </button>
           </div>
