@@ -75,22 +75,37 @@ export const updateProject = async (req, res, next) => {
     }
 };
 
-// Ein Projekt hinzufügen
+// Ein Projekt hinzufügen 
 export const addProject = async (req, res, next) => {
+  try {
+    // Pflichtfelder prüfen
     const { name, description, start_time, end_time } = req.body;
-    try {
-        const result = await pool.query(
-            'INSERT INTO projects (name, description, start_time, end_time, completed) VALUES ($1, $2, $3, $4, $5) RETURNING *',
-            [name, description, start_time, end_time, completed]
-        );
+    if (!name) {
+      const err = new Error('Feld "name" ist Pflicht.');
+      err.status = 400;
+      throw err;
+    }
 
-        res.status(201).json(result.rows[0]);
-    }
-    catch (error) {
-        error.status = error.status || 500;
-        error.message = 'Fehler beim Erstellen des Projekts: ' + error.message;
-        next(error);
-    }
+
+    const result = await pool.query(
+      `INSERT INTO projects (name, description, start_time, end_time)
+       VALUES ($1, $2, $3, $4)
+       RETURNING *`,
+      [
+        name.trim(),
+        description ?? null,
+        start_time ?? null,
+        end_time ?? null
+      ]
+    );
+
+    return res.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error('Fehler beim Erstellen des Projekts:', error);
+    error.status = error.status || 500;
+    error.message = 'Fehler beim Erstellen des Projekts: ' + error.message;
+    next(error);
+  }
 };
 
 // Ein Projekt löschen

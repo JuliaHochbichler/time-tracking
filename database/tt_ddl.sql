@@ -14,3 +14,7 @@ CREATE TABLE tasks (
     start_time TIMESTAMP NOT NULL,
     end_time TIMESTAMP NOT NULL
 );
+
+ALTER TABLE projects
+  ALTER COLUMN completed SET DEFAULT false,
+  ALTER COLUMN completed SET NOT NULL;
