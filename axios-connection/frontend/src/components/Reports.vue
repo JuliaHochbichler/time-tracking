@@ -1,8 +1,10 @@
 <script setup>
 import DatePicker from '@/volt/DatePicker.vue';
 import Chart from 'chart.js/auto';
-import { getProjectNames, getProjectHours, getProjectTaskHours } from '@/services/reportingService';
+import { getProjectNames, getProjectHours, getProjectTaskHours, exportTasksCsv } from '@/services/reportingService';
 import { onMounted, onBeforeUnmount, ref, shallowRef, markRaw, computed, watch } from 'vue';
+
+
 
 const chartRef = ref(null);
 const chart = shallowRef(null); // nicht tief reaktiv machen
@@ -19,13 +21,45 @@ function toggleProject(p) {
   refreshChart(); // direkt neu laden
 }
 
-// UI-State
+
 const mode = ref('day');
 const offset = ref(0);
 
-// Zusätzliche Refs aus dem Template (Monthly Report)
 const startDate = ref(null);
 const endDate = ref(null);
+
+// Button aktivieren, wenn beide Daten gesetzt und Reihenfolge korrekt
+const canExportMonthly = computed(() => {
+  if (!startDate.value || !endDate.value) return false
+  return new Date(startDate.value).getTime() <= new Date(endDate.value).getTime()
+})
+
+// CSV-Export aus den DatePickern
+async function exportMonthlyCsv() {
+  if (!canExportMonthly.value) return
+  // deine toISO-Funktion nutzt TZ-sicher YYYY-MM-DD
+  const start = toISO(new Date(startDate.value))
+  const end = toISO(new Date(endDate.value))
+  try {
+    const res = await exportTasksCsv(start, end) // aus reportingService, responseType:'blob'
+    const cd = res.headers['content-disposition'] || ''
+    const match = /filename\*?=(?:UTF-8''|")?([^\";]+)/i.exec(cd)
+    const filename = match ? decodeURIComponent(match[1]) : `tasks_${start}_to_${end}.csv`
+
+    const url = URL.createObjectURL(res.data)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = filename
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    URL.revokeObjectURL(url)
+  } catch (err) {
+    console.error('CSV-Export fehlgeschlagen:', err)
+    alert('CSV-Export fehlgeschlagen.')
+  }
+}
+
 
 // Datum zu ISO-Wert (YYYY-MM-DD)
 const toISO = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000)
@@ -196,9 +230,8 @@ watch([mode, offset], refreshChart, { flush: 'post' });
               {{ p.name ?? p }}
             </button>
 
-            <button v-if="selectedProject" @click="toggleProject(selectedProject)" 
-              class="mt-2 px-4 py-2 rounded bg-white text-black hover:bg-gray-200 transition"
-              >
+            <button v-if="selectedProject" @click="toggleProject(selectedProject)"
+              class="mt-2 px-4 py-2 rounded bg-white text-black hover:bg-gray-200 transition">
               Zurück zu allen Projekten
             </button>
           </div>
@@ -228,9 +261,12 @@ watch([mode, offset], refreshChart, { flush: 'post' });
 
           <!-- Export Button -->
           <div>
-            <button class="confirm-button bg-white text-black px-6 py-2 rounded hover:bg-gray-200 transition">
+            <button
+              class="confirm-button bg-white text-black px-6 py-2 rounded hover:bg-gray-200 transition disabled:opacity-50 disabled:cursor-not-allowed"
+              :disabled="!canExportMonthly" @click="exportMonthlyCsv">
               Export to CSV
             </button>
+
           </div>
         </div>
       </div>

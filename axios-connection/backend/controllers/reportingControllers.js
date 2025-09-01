@@ -1,5 +1,6 @@
 import pool from '../db.js'
-
+import { to as copyTo } from 'pg-copy-streams';
+import format from 'pg-format';
 
 export const getSpentTime = async (req, res, next) => {
     try {
@@ -130,4 +131,91 @@ ORDER BY task_name ASC;
         error.message = 'Fehler beim Abrufen der Task-Stunden: ' + error.message;
         next(error);
     }
+};
+// CSV-Export aller Tasks, die den Zeitraum überlappen (inkl. Beschnitt auf Zeitraum) – ohne Projektfilter
+export const exportTasksCsv = async (req, res, next) => {
+  const { start, end } = req.query;
+
+  try {
+    if (!start || !end) {
+      const err = new Error('Bitte "start" und "end" als YYYY-MM-DD angeben.');
+      err.status = 400;
+      throw err;
+    }
+
+    const filename = `tasks_${start}_to_${end}.csv`;
+
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader('Content-Disposition', `attachment; filename="${filename}"`);
+
+    // COPY mit Overlap-Logik + Beschnitt:
+    // reported_start  = max(task.start,   window.start)
+    // reported_end    = min(task.end|now, window.end)
+    // hours_in_range  = Dauer(reported_end - reported_start), nie < 0
+    const copySql = format(`
+      COPY (
+        WITH bounds AS (
+          SELECT %L::date AS start_date,
+                 (%L::date + INTERVAL '1 day') AS end_exclusive
+        )
+        SELECT
+          t.id   AS task_id,
+          t.name AS task_name,
+          p.id   AS project_id,
+          p.name AS project_name,
+
+          GREATEST(t.start_time, b.start_date)                AS reported_start,
+          LEAST(COALESCE(t.end_time, NOW()), b.end_exclusive) AS reported_end,
+
+          ROUND(
+            GREATEST(
+              0,
+              EXTRACT(EPOCH FROM (
+                LEAST(COALESCE(t.end_time, NOW()), b.end_exclusive)
+                - GREATEST(t.start_time, b.start_date)
+              )) / 3600.0
+            )
+          , 2) AS hours_in_range
+
+        FROM tasks t
+        JOIN projects p ON p.id = t.project_id
+        JOIN bounds b   ON TRUE
+
+        -- Überlappung mit dem Zeitraum
+        WHERE t.start_time < b.end_exclusive
+          AND COALESCE(t.end_time, NOW()) > b.start_date
+
+        -- Sicherheitsnetz: echte positive Überlappung
+          AND (
+            LEAST(COALESCE(t.end_time, NOW()), b.end_exclusive)
+            > GREATEST(t.start_time, b.start_date)
+          )
+
+        ORDER BY p.name ASC, t.name ASC
+      ) TO STDOUT WITH CSV HEADER
+    `, start, end);
+
+    const client = await pool.connect();
+    try {
+      const stream = client.query(copyTo(copySql));
+      stream.on('error', (e) => {
+        console.error('CSV-Stream Fehler:', e);
+        if (!res.headersSent) res.status(500);
+        res.end();
+        client.release();
+      });
+      stream.on('end', () => {
+        client.release();
+      });
+      stream.pipe(res);
+    } catch (streamErr) {
+      client.release();
+      throw streamErr;
+    }
+  } catch (error) {
+    console.error('exportTasksCsv failed:', error);
+    error.status = error.status || 500;
+    error.message = 'Fehler beim CSV-Export: ' + error.message;
+    next(error);
+  }
 };

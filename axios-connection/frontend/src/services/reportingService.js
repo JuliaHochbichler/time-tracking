@@ -12,3 +12,9 @@ export const getProjectTaskHours = (projectId, start, end) =>
   axios.get(`${API_BASE}/reports/task-hours`, {
     params: { projectId, start, end }
   });
+  
+export const exportTasksCsv = (start, end) =>
+  axios.get(`${API_BASE}/reports/tasks-csv`, {
+    params: { start, end },
+    responseType: 'blob' // wichtig für Download
+  });
